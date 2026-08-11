@@ -167,6 +167,21 @@ def view_attendance():
     for row in results:
         print(f"Name: {row[0]} | Total Days: {row[1]} | Present: {row[2]} | Attendance%: {row[3]}")
     db.close()
+def generate_report_card():
+    db = connect_db()
+    cursor = db.cursor()
+    query = """
+        SELECT s.name, COALESCE(pt.percentage, 0) AS pt_percent, COALESCE(f.percentage, 0) AS final_percent, ROUND(COALESCE(pt.percentage, 0)*0.3 + COALESCE(f.percentage, 0)*0.7, 2) AS combined_percent
+        FROM student s
+        LEFT JOIN marks_pt pt ON s.admno = pt.admno
+        LEFT JOIN marks_final f ON s.admno = f.admno
+    """
+    cursor.execute(query)
+    results = cursor.fetchall()
+    with open('report_card.txt', 'w') as f:
+        for row in results:
+            f.write(f"Name: {row[0]} | PT%: {row[1]} | Final%: {row[2]} | Combined%: {row[3]}\n")
+    db.close()
 
 # Add remarks
 def add_remarks():
