@@ -1,4 +1,5 @@
 import mysql.connector
+# Add report export function to read student and marks tables and write report.txt
 
 def connect_db():
     return mysql.connector.connect(
