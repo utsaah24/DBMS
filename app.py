@@ -8,6 +8,18 @@ def connect_db():
         database=          # Your DB name
     )
 
+
+def export_report():
+    # Read from student and marks tables
+    students = db.query(Student).all()
+    marks = db.query(Marks).all()
+    # Write to report.txt file
+    with open('report.txt', 'w') as f:
+        for student in students:
+            f.write(str(student) + '\n')
+            for mark in marks:
+                if mark.student_id == student.id:
+                    f.write(str(mark) + '\n')
 # Function to insert student data into the database
 def insert_student():
     print("\nEnter Student Details:")
